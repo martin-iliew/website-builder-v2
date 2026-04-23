@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./fonts.css";
+@import "./typography.css";
+
+:root {
+  color: var(--text-primary);
+  background: var(--bg-default);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-default);
+  color: var(--text-primary);
+}

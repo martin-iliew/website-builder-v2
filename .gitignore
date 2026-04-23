@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local env / secrets
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+
+# Claude local settings (keep the settings.local.json out of git)
+.claude/settings.local.json
+
+# Figma source files (binary, large)
+*.fig
+
+# Generated docs / build output (designers create these per project)
+docs/design/

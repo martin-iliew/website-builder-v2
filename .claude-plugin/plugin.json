@@ -1,0 +1,23 @@
+{
+  "name": "website-builder-v2",
+  "version": "0.1.0",
+  "description": "Standalone AI design workflow plugin. Captures designer ideas, turns them into reviewable specs, enforces hard approval gates, chooses Figma-first or React-first execution with explicit rules, and pushes approved outputs into Figma and React as downstream targets. Requires trend-kit plugin.",
+  "author": {
+    "name": "Martin Iliew",
+    "url": "https://github.com/martin-iliew"
+  },
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "designer",
+    "interview",
+    "web-research",
+    "figma",
+    "design-sync",
+    "gsap",
+    "storytelling",
+    "design-tokens",
+    "motion-design",
+    "react"
+  ]
+}

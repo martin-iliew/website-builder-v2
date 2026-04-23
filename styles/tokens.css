@@ -1,0 +1,317 @@
+/* ─── 1. Fluid Scale ───────────────────────────────────────────── */
+:root {
+  --viewport-min: 20rem;
+  --viewport-max: 90rem;
+  --fluid: clamp(
+    0,
+    (100vw - var(--viewport-min)) / (var(--viewport-max) - var(--viewport-min)),
+    1
+  );
+}
+
+/* ─── 2. Spacing / Radius / Z-index Primitives ─────────────────── */
+:root {
+  /* --- Spacing scale --- */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-48: 12rem;
+  --space-64: 16rem;
+
+  /* --- Fluid section spacing --- */
+  --space-section-md: calc(3rem + 3rem * var(--fluid));
+  --space-section-lg: calc(4rem + 8rem * var(--fluid));
+  --space-container-padding: calc(1rem + 1.5rem * var(--fluid));
+
+  /* --- Border radius --- */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius: 0.625rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* --- Z-index system --- */
+  --z-behind: -1;
+  --z-default: 0;
+  --z-raised: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-max: 999;
+}
+
+/* ─── 3. Motion Primitives ──────────────────────────────────────── */
+:root {
+  /* --- Durations --- */
+  --duration-instant: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --duration-slowest: 1000ms;
+
+  /* --- Easings --- */
+  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* --- Semantic transitions --- */
+  --transition-colors:
+    color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    outline-color var(--duration-fast) var(--ease-default),
+    fill var(--duration-fast) var(--ease-default),
+    stroke var(--duration-fast) var(--ease-default);
+  --transition-opacity: opacity var(--duration-fast) var(--ease-default);
+  --transition-shadow: box-shadow var(--duration-normal) var(--ease-default);
+  --transition-transform: transform var(--duration-normal) var(--ease-out);
+  --transition-all: all var(--duration-normal) var(--ease-default);
+}
+
+/* ─── 4. Color Primitives ───────────────────────────────────────── */
+:root {
+  /* --- Black alpha ramp --- */
+  --black-0: oklch(0 0 0 / 0);
+  --black-50: oklch(0 0 0 / 0.05);
+  --black-100: oklch(0 0 0 / 0.1);
+  --black-200: oklch(0 0 0 / 0.2);
+  --black-300: oklch(0 0 0 / 0.3);
+  --black-400: oklch(0 0 0 / 0.4);
+  --black-500: oklch(0 0 0 / 0.5);
+  --black-600: oklch(0 0 0 / 0.6);
+  --black-700: oklch(0 0 0 / 0.7);
+  --black-800: oklch(0 0 0 / 0.8);
+  --black-900: oklch(0 0 0 / 0.9);
+  --black-950: oklch(0 0 0 / 0.95);
+  --black-1000: oklch(0 0 0 / 1);
+
+  /* --- White alpha ramp --- */
+  --white-0: oklch(1 0 0 / 0);
+  --white-50: oklch(1 0 0 / 0.05);
+  --white-100: oklch(1 0 0 / 0.1);
+  --white-200: oklch(1 0 0 / 0.2);
+  --white-300: oklch(1 0 0 / 0.3);
+  --white-400: oklch(1 0 0 / 0.4);
+  --white-500: oklch(1 0 0 / 0.5);
+  --white-600: oklch(1 0 0 / 0.6);
+  --white-700: oklch(1 0 0 / 0.7);
+  --white-800: oklch(1 0 0 / 0.8);
+  --white-900: oklch(1 0 0 / 0.9);
+  --white-950: oklch(1 0 0 / 0.95);
+  --white-1000: oklch(1 0 0 / 1);
+
+  /* --- Neutral scale (replace hue with project brand hue) --- */
+  --neutral-0: oklch(1 0 0);
+  --neutral-50: oklch(0.97 0.004 0);
+  --neutral-100: oklch(0.93 0.008 0);
+  --neutral-200: oklch(0.88 0.012 0);
+  --neutral-300: oklch(0.8 0.015 0);
+  --neutral-400: oklch(0.68 0.018 0);
+  --neutral-500: oklch(0.55 0.018 0);
+  --neutral-600: oklch(0.42 0.015 0);
+  --neutral-700: oklch(0.33 0.01 0);
+  --neutral-800: oklch(0.24 0.007 0);
+  --neutral-900: oklch(0.17 0.004 0);
+  --neutral-950: oklch(0.11 0.002 0);
+  --neutral-1000: oklch(0.14 0 0);
+
+  /* --- Brand scale (replace with project brand color) --- */
+  --brand-50: oklch(0.97 0.015 0);
+  --brand-100: oklch(0.93 0.035 0);
+  --brand-200: oklch(0.87 0.07 0);
+  --brand-300: oklch(0.78 0.11 0);
+  --brand-400: oklch(0.66 0.155 0);
+  --brand-500: oklch(0.55 0.185 0);
+  --brand-600: oklch(0.47 0.185 0);
+  --brand-700: oklch(0.39 0.17 0);
+  --brand-800: oklch(0.3 0.14 0);
+  --brand-900: oklch(0.22 0.1 0);
+  --brand-950: oklch(0.15 0.065 0);
+
+  /* --- Font stacks (replace with project fonts) --- */
+  --ff-display: system-ui, serif;
+  --ff-body: system-ui, sans-serif;
+}
+
+/* ─── 5. Semantics ──────────────────────────────────────────────── */
+:root {
+  /* --- Backgrounds --- */
+  --bg-default: var(--neutral-0);
+  --bg-subtle: var(--neutral-100);
+  --bg-muted: var(--neutral-200);
+  --bg-inverse: var(--neutral-1000);
+  --scrim-primary: var(--black-600);
+
+  /* --- Surfaces (depth, not meaning) --- */
+  --surface-level-0: var(--neutral-0);
+  --surface-level-1: var(--neutral-50);
+  --surface-level-2: var(--neutral-100);
+  --surface-level-3: var(--neutral-200);
+  --surface-level-4: var(--neutral-300);
+  --surface-level-5: var(--neutral-400);
+
+  /* --- Text --- */
+  --text-primary: var(--black-950);
+  --text-secondary: var(--black-600);
+  --text-tertiary: var(--black-300);
+  --text-inverse: var(--white-1000);
+  --text-disabled: var(--black-200);
+  --text-link: var(--brand-600);
+  --text-link-hover: var(--brand-700);
+
+  /* --- Borders --- */
+  --border-primary: var(--neutral-300);
+  --border-subtle: var(--neutral-200);
+  --border-strong: var(--neutral-400);
+  --border-disabled: var(--neutral-200);
+  --border-focus: var(--brand-500);
+
+  /* --- Brand --- */
+  --bg-brand: var(--brand-600);
+  --bg-brand-hover: var(--brand-700);
+  --bg-brand-active: var(--brand-800);
+  --bg-brand-light: var(--brand-50);
+  --border-brand: var(--brand-400);
+  --text-on-brand: var(--white-1000);
+  --text-brand: var(--brand-600);
+  --text-brand-hover: var(--brand-700);
+
+  /* --- Disabled --- */
+  --bg-disabled: var(--neutral-100);
+
+  /* --- Interactive surface states --- */
+  --surface-hover: var(--neutral-50);
+  --surface-active: var(--neutral-100);
+  --surface-selected: var(--brand-50);
+  --border-selected: var(--brand-300);
+
+  /* --- Focus ring --- */
+  --focus-ring-color: var(--brand-500);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring:
+    0 0 0 var(--focus-ring-offset) var(--bg-default),
+    0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width))
+      var(--focus-ring-color);
+
+  /* --- Shadows --- */
+  --shadow-color: var(--black-100);
+  --shadow-color-strong: var(--black-200);
+  --shadow-xs: 0 1px 2px var(--shadow-color);
+  --shadow-sm:
+    0 1px 3px var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
+  --shadow-md:
+    0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+  --shadow-lg:
+    0 10px 15px -3px var(--shadow-color), 0 4px 6px -4px var(--shadow-color);
+  --shadow-xl:
+    0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
+  --shadow-2xl: 0 25px 50px -12px var(--shadow-color-strong);
+  --shadow-inset: inset 0 2px 4px var(--shadow-color);
+
+  /* --- Font semantics --- */
+  --font-display: var(--ff-display);
+  --font-body: var(--ff-body);
+}
+
+/* ─── 6. Tailwind v4 Theme Bridge ───────────────────────────────── */
+@theme inline {
+  /* Typography */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  /* Spacing */
+  --spacing-section-md: var(--space-section-md);
+  --spacing-section-lg: var(--space-section-lg);
+  --spacing-container-padding: var(--space-container-padding);
+
+  /* Backgrounds */
+  --background-color-default: var(--bg-default);
+  --background-color-subtle: var(--bg-subtle);
+  --background-color-muted: var(--bg-muted);
+  --background-color-inverse: var(--bg-inverse);
+  --background-color-scrim-primary: var(--scrim-primary);
+  --background-color-disabled: var(--bg-disabled);
+
+  /* Surfaces */
+  --color-surface-level-0: var(--surface-level-0);
+  --color-surface-level-1: var(--surface-level-1);
+  --color-surface-level-2: var(--surface-level-2);
+  --color-surface-level-3: var(--surface-level-3);
+  --color-surface-level-4: var(--surface-level-4);
+  --color-surface-level-5: var(--surface-level-5);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+
+  /* Text */
+  --text-color-primary: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+  --text-color-tertiary: var(--text-tertiary);
+  --text-color-inverse: var(--text-inverse);
+  --text-color-disabled: var(--text-disabled);
+  --text-color-link: var(--text-link);
+  --text-color-link-hover: var(--text-link-hover);
+
+  /* Borders */
+  --border-color-primary: var(--border-primary);
+  --border-color-subtle: var(--border-subtle);
+  --border-color-strong: var(--border-strong);
+  --border-color-disabled: var(--border-disabled);
+  --border-color-focus: var(--border-focus);
+  --border-color-selected: var(--border-selected);
+
+  /* Brand */
+  --background-color-brand: var(--bg-brand);
+  --background-color-brand-hover: var(--bg-brand-hover);
+  --background-color-brand-active: var(--bg-brand-active);
+  --background-color-brand-light: var(--bg-brand-light);
+  --border-color-brand: var(--border-brand);
+  --text-color-on-brand: var(--text-on-brand);
+  --text-color-brand: var(--text-brand);
+  --text-color-brand-hover: var(--text-brand-hover);
+
+  /* Focus */
+  --shadow-focus-ring: var(--focus-ring);
+
+  /* Elevation */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-inset: var(--shadow-inset);
+}
+
+/* ─── 7. Utility Helper ─────────────────────────────────────────── */
+.fluid-container {
+  width: 100%;
+  max-width: var(--viewport-max);
+  margin-inline: auto;
+  padding-inline: var(--space-container-padding);
+}

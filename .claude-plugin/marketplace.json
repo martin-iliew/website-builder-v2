@@ -1,0 +1,36 @@
+{
+  "name": "website-builder-v2-marketplace",
+  "owner": {
+    "name": "Martin Iliew",
+    "url": "https://github.com/martin-iliew"
+  },
+  "metadata": {
+    "description": "Local marketplace for the website-builder-v2 Claude plugin.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "website-builder-v2",
+      "source": "./",
+      "description": "Standalone AI workflow for idea capture, specs, approvals, explicit execution routing, downstream Figma design output, and downstream React implementation.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Martin Iliew",
+        "url": "https://github.com/martin-iliew"
+      },
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "plugin",
+        "landing-page",
+        "designer",
+        "interview",
+        "web-research",
+        "figma",
+        "gsap",
+        "react"
+      ],
+      "category": "frontend"
+    }
+  ]
+}

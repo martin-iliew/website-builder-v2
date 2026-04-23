@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Typography System
+   Imported after tokens.css; references --font-display and --font-body.
+   Public naming follows a role+size contract derived from the Figma type
+   scale without exposing Figma's "default" and "strong" labels in code.
+   ========================================================================== */
+
+:root {
+  --text-display-xl: 86px;
+  --leading-display-xl: 86.04px;
+  --tracking-display-xl: -1.72px;
+
+  --text-display-lg: 56px;
+  --leading-display-lg: 56.04px;
+  --tracking-display-lg: -1.12px;
+
+  --text-display-md: 48px;
+  --leading-display-md: 48.04px;
+  --tracking-display-md: -0.96px;
+
+  --text-display-sm: 40px;
+  --leading-display-sm: 40.04px;
+  --tracking-display-sm: -0.8px;
+
+  --text-display-xs: 32px;
+  --leading-display-xs: 33.92px;
+  --tracking-display-xs: -0.64px;
+
+  --text-heading-xl: 28px;
+  --leading-heading-xl: 32px;
+  --tracking-heading-xl: -0.14px;
+
+  --text-heading-lg: 24px;
+  --leading-heading-lg: 28px;
+  --tracking-heading-lg: -0.08px;
+
+  --text-heading-md: 20px;
+  --leading-heading-md: 24px;
+  --tracking-heading-md: -0.06px;
+
+  --text-heading-sm: 18px;
+  --leading-heading-sm: 24px;
+  --tracking-heading-sm: -0.04px;
+
+  --text-heading-xs: 16px;
+  --leading-heading-xs: 20px;
+  --tracking-heading-xs: 0;
+
+  --text-body-xl: 20px;
+  --leading-body-xl: 28px;
+  --tracking-body-xl: 0;
+
+  --text-body-lg: 18px;
+  --leading-body-lg: 24px;
+  --tracking-body-lg: 0;
+
+  --text-body-md: 16px;
+  --leading-body-md: 24px;
+  --tracking-body-md: 0.16px;
+
+  --text-body-sm: 14px;
+  --leading-body-sm: 20px;
+  --tracking-body-sm: 0.14px;
+
+  --text-body-xs: 12px;
+  --leading-body-xs: 16px;
+  --tracking-body-xs: 0.12px;
+
+  --text-label-lg: 16px;
+  --leading-label-lg: 20px;
+  --tracking-label-lg: 0.08px;
+
+  --text-label-md: 14px;
+  --leading-label-md: 20px;
+  --tracking-label-md: 0.08px;
+
+  --text-label-sm: 12px;
+  --leading-label-sm: 16px;
+  --tracking-label-sm: 0.08px;
+}
+
+@media (max-width: 1600px) {
+  :root {
+    --text-display-xl: 72px;
+    --leading-display-xl: 72.04px;
+    --tracking-display-xl: -1.44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --text-display-xl: 56px;
+    --leading-display-xl: 56.04px;
+    --tracking-display-xl: -1.12px;
+
+    --text-display-lg: 38px;
+    --leading-display-lg: 40.28px;
+    --tracking-display-lg: -0.76px;
+
+    --text-display-md: 36px;
+    --leading-display-md: 38.16px;
+    --tracking-display-md: -0.72px;
+
+    --text-display-sm: 34px;
+    --leading-display-sm: 36.04px;
+    --tracking-display-sm: -0.68px;
+
+    --text-display-xs: 32px;
+    --leading-display-xs: 33.92px;
+    --tracking-display-xs: -0.64px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-display-xl: 46px;
+    --leading-display-xl: 46.04px;
+    --tracking-display-xl: -0.92px;
+  }
+}
+
+@media (max-width: 425px) {
+  :root {
+    --text-display-xl: 30px;
+    --leading-display-xl: 32.04px;
+    --tracking-display-xl: -0.6px;
+  }
+}
+
+.display-xl,
+.display-lg,
+.display-md,
+.display-sm,
+.display-xs {
+  font-family: var(--font-display);
+}
+
+.display-xl {
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  font-weight: 500;
+}
+
+.display-lg {
+  font-size: var(--text-display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display-lg);
+  font-weight: 700;
+}
+
+.display-md {
+  font-size: var(--text-display-md);
+  line-height: var(--leading-display-md);
+  letter-spacing: var(--tracking-display-md);
+  font-weight: 600;
+}
+
+.display-sm {
+  font-size: var(--text-display-sm);
+  line-height: var(--leading-display-sm);
+  letter-spacing: var(--tracking-display-sm);
+  font-weight: 600;
+}
+
+.display-xs {
+  font-size: var(--text-display-xs);
+  line-height: var(--leading-display-xs);
+  letter-spacing: var(--tracking-display-xs);
+  font-weight: 600;
+}
+
+.heading-xl,
+.heading-lg,
+.heading-md,
+.heading-sm,
+.heading-xs {
+  font-family: var(--font-display);
+}
+
+.heading-xl {
+  font-size: var(--text-heading-xl);
+  line-height: var(--leading-heading-xl);
+  letter-spacing: var(--tracking-heading-xl);
+  font-weight: 600;
+}
+
+.heading-lg {
+  font-size: var(--text-heading-lg);
+  line-height: var(--leading-heading-lg);
+  letter-spacing: var(--tracking-heading-lg);
+  font-weight: 600;
+}
+
+.heading-md {
+  font-size: var(--text-heading-md);
+  line-height: var(--leading-heading-md);
+  letter-spacing: var(--tracking-heading-md);
+  font-weight: 600;
+}
+
+.heading-sm {
+  font-size: var(--text-heading-sm);
+  line-height: var(--leading-heading-sm);
+  letter-spacing: var(--tracking-heading-sm);
+  font-weight: 500;
+}
+
+.heading-xs {
+  font-size: var(--text-heading-xs);
+  line-height: var(--leading-heading-xs);
+  letter-spacing: var(--tracking-heading-xs);
+  font-weight: 500;
+}
+
+.body-xl,
+.body-lg,
+.body-md,
+.body-sm,
+.body-xs {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.body-xl {
+  font-size: var(--text-body-xl);
+  line-height: var(--leading-body-xl);
+  letter-spacing: var(--tracking-body-xl);
+}
+
+.body-lg {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  letter-spacing: var(--tracking-body-lg);
+}
+
+.body-md {
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+  letter-spacing: var(--tracking-body-md);
+}
+
+.body-sm {
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  letter-spacing: var(--tracking-body-sm);
+}
+
+.body-xs {
+  font-size: var(--text-body-xs);
+  line-height: var(--leading-body-xs);
+  letter-spacing: var(--tracking-body-xs);
+}
+
+.body-xl strong,
+.body-lg strong,
+.body-md strong,
+.body-sm strong,
+.body-xs strong {
+  font-weight: 600;
+}
+
+.body-xl em,
+.body-lg em,
+.body-md em,
+.body-sm em,
+.body-xs em {
+  font-style: italic;
+}
+
+.label-lg,
+.label-md,
+.label-sm {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.label-lg {
+  font-size: var(--text-label-lg);
+  line-height: var(--leading-label-lg);
+  letter-spacing: var(--tracking-label-lg);
+}
+
+.label-md {
+  font-size: var(--text-label-md);
+  line-height: var(--leading-label-md);
+  letter-spacing: var(--tracking-label-md);
+}
+
+.label-sm {
+  font-size: var(--text-label-sm);
+  line-height: var(--leading-label-sm);
+  letter-spacing: var(--tracking-label-sm);
+}

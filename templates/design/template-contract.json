@@ -1,0 +1,167 @@
+{
+  "templateVersion": "0.1.0",
+  "workflowOwner": "standalone_ai_plugin",
+  "sourceOfTruth": "docs/design",
+  "target": "figma",
+  "variableCollections": {
+    "color": {
+      "groups": [
+        "brand",
+        "neutral",
+        "surface",
+        "text",
+        "border"
+      ]
+    },
+    "spacing": {
+      "groups": [
+        "section",
+        "container",
+        "control"
+      ]
+    },
+    "radius": {
+      "groups": [
+        "control",
+        "surface"
+      ]
+    },
+    "font": {
+      "groups": [
+        "display",
+        "body"
+      ]
+    }
+  },
+  "components": {
+    "button": {
+      "componentSetName": "Button",
+      "description": "Shared button component set used for downstream design execution and aligned with the React button variant API.",
+      "variantAxes": {
+        "variant": [
+          "default",
+          "outline",
+          "secondary",
+          "ghost",
+          "destructive",
+          "link"
+        ],
+        "size": [
+          "default",
+          "xs",
+          "sm",
+          "lg",
+          "icon",
+          "icon-xs",
+          "icon-sm",
+          "icon-lg"
+        ]
+      },
+      "tokenBindings": {
+        "fill": [
+          "color/surface/brand",
+          "color/surface/brand-hover",
+          "color/surface/level-2"
+        ],
+        "text": [
+          "color/text/on-brand",
+          "color/text/primary",
+          "color/text/brand"
+        ],
+        "border": [
+          "color/border/brand",
+          "color/border/focus"
+        ],
+        "radius": [
+          "radius/control/default",
+          "radius/control/compact"
+        ],
+        "spacing": [
+          "spacing/control/padding-x-default",
+          "spacing/control/padding-y-default",
+          "spacing/control/gap-default"
+        ]
+      },
+      "rules": [
+        "The Figma component set must keep the same variant and size names as the React component.",
+        "If a requested button cannot be expressed with these axes, update the contract first instead of creating an ad hoc Figma-only component."
+      ]
+    },
+    "sectionShell": {
+      "componentSetName": "SectionShell",
+      "description": "Shared section wrapper used to keep shell tone, width, and height aligned between Figma and code.",
+      "variantAxes": {
+        "tone": [
+          "default",
+          "subtle",
+          "muted",
+          "inverse",
+          "brand"
+        ],
+        "height": [
+          "auto",
+          "screen"
+        ],
+        "width": [
+          "constrained",
+          "wide",
+          "full"
+        ]
+      },
+      "tokenBindings": {
+        "fill": [
+          "color/background/default",
+          "color/background/subtle",
+          "color/background/muted",
+          "color/background/inverse",
+          "color/background/brand"
+        ],
+        "text": [
+          "color/text/primary",
+          "color/text/inverse",
+          "color/text/on-brand"
+        ],
+        "spacing": [
+          "spacing/section/md",
+          "spacing/container/padding"
+        ]
+      }
+    }
+  },
+  "typography": {
+    "componentSetName": "TextStyles",
+    "variantSource": "textConfig",
+    "styleGroups": {
+      "display": [
+        "display-x-large",
+        "display-large",
+        "display-medium",
+        "display-small",
+        "display-x-small"
+      ],
+      "heading": [
+        "heading-x-large",
+        "heading-large",
+        "heading-medium",
+        "heading-small",
+        "heading-x-small"
+      ],
+      "body": [
+        "body-x-large",
+        "body-large",
+        "body-medium",
+        "body-small",
+        "body-x-small"
+      ],
+      "label": [
+        "label-large",
+        "label-medium",
+        "label-small"
+      ]
+    },
+    "rules": [
+      "Figma text style names should match React typography variant names.",
+      "Use the same role names in specs, text styles, and React props."
+    ]
+  }
+}

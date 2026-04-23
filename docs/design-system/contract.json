@@ -1,0 +1,258 @@
+{
+  "authority": {
+    "workflowOwner": "standalone_ai_plugin",
+    "sourceOfTruth": "docs/design",
+    "designSystemContract": "docs/design-system/contract.json"
+  },
+  "sync": {
+    "defaultExecutionRoute": "figma_first",
+    "reactFirstException": "existing_product_fidelity",
+    "hardApprovalGates": true,
+    "structuralChangesMustUpdateSpecFirst": true,
+    "cosmeticChangesMustReconcileBackToSpec": true
+  },
+  "tokens": {
+    "brand": {
+      "scale": [
+        "brand-50",
+        "brand-100",
+        "brand-200",
+        "brand-300",
+        "brand-400",
+        "brand-500",
+        "brand-600",
+        "brand-700",
+        "brand-800",
+        "brand-900",
+        "brand-950"
+      ],
+      "source": "approved_brand_anchor_color",
+      "updateFlow": [
+        "generate_project_specific_css_overrides",
+        "update_figma_variables",
+        "reuse_existing_components"
+      ]
+    },
+    "semanticColor": {
+      "background": [
+        "bg-default",
+        "bg-subtle",
+        "bg-muted",
+        "bg-inverse",
+        "bg-brand",
+        "bg-brand-hover",
+        "bg-brand-active",
+        "bg-brand-light"
+      ],
+      "surface": [
+        "surface-level-0",
+        "surface-level-1",
+        "surface-level-2",
+        "surface-level-3",
+        "surface-level-4",
+        "surface-level-5",
+        "surface-hover",
+        "surface-active",
+        "surface-selected",
+        "surface-brand",
+        "surface-brand-hover"
+      ],
+      "text": [
+        "text-primary",
+        "text-secondary",
+        "text-tertiary",
+        "text-inverse",
+        "text-disabled",
+        "text-link",
+        "text-link-hover",
+        "text-on-brand",
+        "text-brand",
+        "text-brand-hover"
+      ],
+      "border": [
+        "border-primary",
+        "border-subtle",
+        "border-strong",
+        "border-disabled",
+        "border-focus",
+        "border-brand",
+        "border-selected"
+      ]
+    },
+    "spacing": {
+      "sharedAliases": [
+        "space-section-md",
+        "space-section-lg",
+        "space-container-padding"
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        "ff-display",
+        "ff-body"
+      ],
+      "cssClassSource": "templates/frameworks/react/app/src/styles/typography.css"
+    }
+  },
+  "components": {
+    "button": {
+      "react": {
+        "componentPath": "templates/frameworks/react/app/src/components/ui/button.tsx",
+        "variantProp": "variant",
+        "sizeProp": "size"
+      },
+      "figma": {
+        "componentName": "Button",
+        "variantAxes": [
+          "variant",
+          "size"
+        ]
+      },
+      "variants": {
+        "variant": [
+          "default",
+          "outline",
+          "secondary",
+          "ghost",
+          "destructive",
+          "link"
+        ],
+        "size": [
+          "default",
+          "xs",
+          "sm",
+          "lg",
+          "icon",
+          "icon-xs",
+          "icon-sm",
+          "icon-lg"
+        ]
+      },
+      "tokenBindings": {
+        "default": [
+          "surface-brand",
+          "surface-brand-hover",
+          "text-on-brand"
+        ],
+        "outline": [
+          "border-brand",
+          "bg-muted",
+          "text-primary"
+        ],
+        "ghost": [
+          "bg-muted",
+          "text-primary"
+        ],
+        "link": [
+          "text-brand",
+          "text-brand-hover"
+        ],
+        "sharedStates": [
+          "border-focus"
+        ]
+      },
+      "rules": [
+        "If a requested button cannot be expressed through approved variants and semantic tokens, add a new contract variant before downstream implementation.",
+        "Do not create one-off Figma button styles or inline React color overrides."
+      ]
+    },
+    "section": {
+      "react": {
+        "componentPath": "templates/frameworks/react/app/src/components/ui/section.tsx"
+      },
+      "figma": {
+        "componentName": "SectionShell",
+        "variantAxes": [
+          "tone",
+          "height",
+          "width"
+        ]
+      },
+      "variants": {
+        "tone": [
+          "default",
+          "subtle",
+          "muted",
+          "inverse",
+          "brand"
+        ],
+        "height": [
+          "auto",
+          "screen"
+        ],
+        "width": [
+          "constrained",
+          "wide",
+          "full"
+        ]
+      },
+      "tokenBindings": {
+        "tone.default": [
+          "bg-default",
+          "text-primary"
+        ],
+        "tone.subtle": [
+          "bg-subtle",
+          "text-primary"
+        ],
+        "tone.muted": [
+          "bg-muted",
+          "text-primary"
+        ],
+        "tone.inverse": [
+          "bg-inverse",
+          "text-inverse"
+        ],
+        "tone.brand": [
+          "bg-brand",
+          "text-on-brand"
+        ],
+        "spacing": [
+          "space-section-md",
+          "space-container-padding"
+        ]
+      }
+    },
+    "typography": {
+      "react": {
+        "componentPath": "templates/frameworks/react/app/src/components/ui/typography.tsx"
+      },
+      "figma": {
+        "componentName": "TextStyles"
+      },
+      "variantSource": "textConfig",
+      "variants": {
+        "display": [
+          "display-x-large",
+          "display-large",
+          "display-medium",
+          "display-small",
+          "display-x-small"
+        ],
+        "heading": [
+          "heading-x-large",
+          "heading-large",
+          "heading-medium",
+          "heading-small",
+          "heading-x-small"
+        ],
+        "body": [
+          "body-x-large",
+          "body-large",
+          "body-medium",
+          "body-small",
+          "body-x-small"
+        ],
+        "label": [
+          "label-large",
+          "label-medium",
+          "label-small"
+        ]
+      },
+      "rules": [
+        "Figma text styles and React text variants must keep the same role names.",
+        "If semantics differ from the default tag mapping, use the React as prop or a Figma text-style mapping override without renaming the variant."
+      ]
+    }
+  }
+}

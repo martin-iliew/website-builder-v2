@@ -1,0 +1,71 @@
+{
+  "sourceOfTruth": "docs/design",
+  "orchestration": {
+    "owner": "standalone_ai_plugin",
+    "authority": "spec_first",
+    "defaultRoute": "figma_first",
+    "hardApprovalGates": true
+  },
+  "targets": {
+    "figma": {
+      "role": "downstream_design_target",
+      "executionMode": "spec_driven"
+    },
+    "react": {
+      "role": "downstream_implementation_target",
+      "executionMode": "approved_design_driven"
+    }
+  },
+  "templateContract": {
+    "path": "templates/design/template-contract.json",
+    "version": "0.1.0"
+  },
+  "connectToFigma": true,
+  "initialization": {
+    "strategy": "duplicate-template",
+    "preferredSource": "local_fig",
+    "templateFigPath": "templates/design/source-template.fig",
+    "templateUrl": "https://www.figma.com/design/rndiRxeDG69RNBJEEnEffh/Design-system?node-id=0-1&p=f&t=fIluPPmjv3ttu579-0",
+    "duplicateUrl": ""
+  },
+  "status": {
+    "state": "awaiting_project_file_url",
+    "blockingWall": "The project-specific Figma file is created outside the repo, and the plugin cannot observe the new file URL automatically from the user's browser or file-browser session.",
+    "nextAction": "Create or import the project-specific Figma file, then rerun the init command with --project-url \"<new figma url>\".",
+    "rename": {
+      "status": "name_can_come_from_import_filename",
+      "recommendedImportFilename": "project-figma-file.fig",
+      "message": "If you import a bundled `.fig` template, give the local file the project name before import so Figma starts with the correct file name."
+    }
+  },
+  "file": {
+    "name": "",
+    "url": "",
+    "key": ""
+  },
+  "components": {
+    "Button": {
+      "kind": "component_set",
+      "variantAxes": [
+        "variant",
+        "size"
+      ],
+      "contractRef": "components.button"
+    },
+    "SectionShell": {
+      "kind": "component_set",
+      "variantAxes": [
+        "tone",
+        "height",
+        "width"
+      ],
+      "contractRef": "components.sectionShell"
+    },
+    "TextStyles": {
+      "kind": "style_group",
+      "contractRef": "typography"
+    }
+  },
+  "sections": {},
+  "pages": {}
+}
