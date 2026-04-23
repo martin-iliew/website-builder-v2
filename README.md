@@ -91,7 +91,6 @@ The plugin talks to Figma through the **Figma Desktop app**. The browser version
 1. Go to [https://www.figma.com/downloads/](https://www.figma.com/downloads/)
 2. Download and install **Figma Desktop** for your operating system.
 3. Log in with the same Figma account you use in the browser.
-4. In Figma Desktop, go to **Preferences → General** and turn on **"Open links in desktop app"**.
 
 ---
 
@@ -106,65 +105,33 @@ You should now see the terminal with a path ending in your folder name.
 
 ---
 
-## Step 6 — Run the setup checker
+## Step 6 — Add the plugin marketplace
 
-The setup checker automatically verifies everything above is installed correctly. If something is missing, it will tell you exactly what to do.
+This tells Claude where to find plugins made by the community (including this one).
 
-In your project folder terminal, paste this command and press Enter:
+In your terminal, run:
 
 ```
-node -e "import('https://raw.githubusercontent.com/martin-iliew/website-builder-v2/main/scripts/check-setup.mjs')"
+claude plugin marketplace add martin-iliew/website-builder-v2
 ```
-
-> **Already cloned the repo?** If you have already downloaded this repo to your computer, run instead:
->
-> ```
-> node scripts/check-setup.mjs
-> ```
-
-The checker will:
-- ✅ Confirm Node.js, Claude CLI, and Git are installed
-- ✅ Automatically install the plugin into your `~/.claude/plugins/` folder so it works from any folder on your computer
-- ❌ Tell you clearly if anything is missing, with the exact fix
 
 ---
 
-## Step 7 — Add the plugin to your global Claude folder (manual option)
+## Step 7 — Install the plugin
 
-The setup checker in Step 6 does this automatically. But if you prefer to do it by hand:
-
-1. Find your global Claude config folder:
-   - **Windows:** `C:\Users\YOUR_NAME\.claude\` (replace `YOUR_NAME` with your Windows username)
-   - **Mac / Linux:** `/Users/YOUR_NAME/.claude/`
-2. Inside that folder, create a subfolder called `plugins` if it doesn't exist.
-3. Inside `plugins`, create a subfolder called `website-builder-v2`.
-4. Clone or copy this repo into that folder:
+Now install the plugin so it is available in every Claude session on your computer:
 
 ```
-git clone https://github.com/martin-iliew/website-builder-v2 ~/.claude/plugins/website-builder-v2
+claude plugin install website-builder-v2@website-builder-v2-marketplace
 ```
 
-After this, the `/designer`, `/design-init-figma`, and `/design-export-figma` commands are available in every Claude session on your computer.
+After this, the `/designer`, `/design-init-figma`, and `/design-export-figma` commands will be available everywhere.
 
 ---
 
-## Step 8 — Open Figma Desktop and enable the Desktop Bridge
+## Step 8 — Start your Claude session
 
-Before starting any Claude session, you must run the Desktop Bridge plugin inside Figma Desktop:
-
-1. Open **Figma Desktop**.
-2. Open any Figma file (or the template file from Step 10).
-3. In the menu bar choose **Plugins → Development → website-builder-v2 Desktop Bridge**.
-   - If you don't see it yet, go to **Plugins → Manage plugins** and add it from the plugin directory.
-4. Leave that panel open for the entire duration of your Claude session.
-
-> **Why?** The AI uses a live connection to read and write your Figma file. Without the Desktop Bridge running, it cannot see or change anything in Figma.
-
----
-
-## Step 9 — Start your Claude session
-
-In your project folder terminal, run:
+Open a terminal **inside your project folder** (see Step 5), then run:
 
 ```
 claude --dangerously-skip-permissions
@@ -177,42 +144,17 @@ You will see a `claude>` prompt. You are now inside a Claude session.
 
 ---
 
-## Step 10 — Start the design workflow
+## Step 9 — Load the plugin
 
 Inside the Claude session, type:
 
 ```
-/designer
+/reload-plugins
 ```
 
-Press Enter. Claude will:
-
-1. Ask you a few questions about your project (what it is, what you want it to look like, etc.)
-2. Build a design spec document in your project folder
-3. Ask for your approval before doing anything in Figma
-4. Once you approve, it will create your Figma file automatically using the design template
+This tells Claude to pick up the plugin you just installed. You only need to do this once per session.
 
 ---
-
-## Step 11 — Figma: duplicate the template
-
-When Claude asks you to duplicate the Figma template, it will give you a link. Here is what to do:
-
-1. Click the link Claude provides — it opens the Figma template file.
-2. In Figma, click the file name at the top → **"Duplicate to your drafts"**.
-3. Open the duplicated file. Copy the URL from your browser's address bar.
-4. Paste that URL back into Claude when it asks for "the new Figma URL".
-5. In Figma, rename the file to your project name: click the file name at the top → type a new name.
-
-> **Log-in reminder:** You must be logged into the **same Figma account** in both the browser and the Figma Desktop app, otherwise links won't open in the desktop app.
-
----
-
-## Step 12 — Approve and hand off
-
-After the design is done, Claude will ask for your final approval. Once you approve:
-- A developer can take the `docs/design/` folder and run `/developer` to get the React implementation.
-- Or you can keep iterating on the design by giving feedback in the chat.
 
 ---
 
@@ -224,8 +166,7 @@ Once everything is set up, every new project is just:
 |------|------------|---------|
 | 1 | Open a terminal in your project folder | — |
 | 2 | Start Claude | `claude --dangerously-skip-permissions` |
-| 3 | Open Figma Desktop + run Desktop Bridge | — |
-| 4 | Start the design workflow | `/designer` |
+| 3 | Load the plugin | `/reload-plugins` |
 
 ---
 
@@ -239,17 +180,9 @@ Close the terminal, open a fresh one, and try again. If it still fails, restart 
 
 Same fix — close and reopen the terminal. If Node.js was just installed, it needs a fresh terminal to appear.
 
-### The Desktop Bridge plugin is not showing in Figma
+### The plugin commands are not working after /reload-plugins
 
-Make sure you are in **Figma Desktop**, not the browser. In the menu bar: Plugins → Development → look for "website-builder-v2". If it is not there, contact the person who shared this repo.
-
-### Claude says "Figma tooling is unavailable"
-
-The Desktop Bridge plugin is not running. Go to Figma Desktop and open the plugin (Plugins → Development → website-builder-v2 Desktop Bridge), then tell Claude to try again.
-
-### The Figma file opened in the browser instead of the desktop app
-
-In Figma Desktop, go to **Preferences → General → "Open links in desktop app"** and turn it on.
+Close the Claude session and run `claude plugin install website-builder-v2@website-builder-v2-marketplace` again, then restart Claude and type `/reload-plugins`.
 
 ### I closed the terminal — what do I do?
 
@@ -267,7 +200,6 @@ website-builder-v2/
 ├── commands/                  # Slash commands (/designer, /developer, etc.)
 ├── docs/                      # Documentation and superpowers
 ├── scripts/
-│   ├── check-setup.mjs        # ← Run this first to check your system
 │   └── init-figma-project.mjs # Figma project initializer
 ├── templates/
 │   ├── content/               # Content brief templates
